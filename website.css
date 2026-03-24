@@ -1,0 +1,737 @@
+/*style for the body*/
+html,body{
+    padding: 0;
+    margin: 0;
+    background-color:black;
+    overflow-x: hidden;
+}
+
+/*style for the loader*/
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; 
+  }
+.pyramid-loader {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: block;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg);
+  }
+  
+  .wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: spin 10s linear infinite;
+  }
+  
+  /*use keyframes for the spin animation*/
+  @keyframes spin {
+    100% {
+      transform: rotateY(360deg);
+    }
+  }
+  
+  /*style for each of the pyramid's side*/
+    .pyramid-loader .wrapper .side {
+    width: 70px;
+    height: 70px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    transform-origin: center top;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+  
+  .pyramid-loader .wrapper .side1 {
+    transform: rotateZ(-30deg) rotateY(90deg);
+    background: conic-gradient( #bf7d54, #34709e, #e779a3, #2F2585);
+  }
+  
+  .pyramid-loader .wrapper .side2 {
+    transform: rotateZ(30deg) rotateY(90deg);
+    background: conic-gradient( #ba8c6f, #67869e, #b06e87, #69639f);
+
+  }
+  
+  .pyramid-loader .wrapper .side3 {
+    transform: rotateX(30deg);
+    background: conic-gradient( #2f4096, #628db2, #381263, #7f79b9);
+
+  }
+  
+  .pyramid-loader .wrapper .side4 {
+    transform: rotateX(-30deg);
+    background: conic-gradient( #2BDEAC, #F028FD, #D8CCE6, #2F2585);
+  }
+  
+  .pyramid-loader .wrapper .shadow {
+    width: 60px;
+    height: 60px;
+    background: #8B5AD5;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    transform: rotateX(90deg) translateZ(-40px);
+    filter: blur(12px);
+  }
+
+/*custom scrollbar*/
+::-webkit-scrollbar{
+    width:5px;
+}
+
+::-webkit-scrollbar-track{
+    background:rgb(0, 0, 0);
+}
+
+::-webkit-scrollbar-thumb{
+    background: linear-gradient(360deg, rgb(255, 205, 213), rgb(113, 113, 183), rgb(119, 62, 18));
+    border-radius:10px;
+    
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background: linear-gradient(360deg, rgb(132, 35, 53), rgb(79, 79, 198), rgb(137, 83, 43));
+    border-radius:10px;
+    
+}
+
+/*style for the navigation bar*/
+nav ul{
+    background:black;
+    padding-top:2%;
+    padding-bottom:1%;
+    margin:0;
+    list-style-type:none;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    
+}
+
+nav ul li {
+    margin-right:40px;
+}
+
+.navigate{
+    color:white;
+    text-decoration:none;
+    padding:3%;
+    font-family:'Nunito', sans serif;
+    font-size:12px;
+}
+
+.navigate:hover{
+    color:grey;
+}
+
+.dropdown{
+    position:relative;
+}
+
+.dropdown-name {
+    display:none;
+    position:absolute;
+    background-color: rgb(30, 29, 29);
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+
+.dropdown-name a{
+    color:white;
+    padding:12px 12px;
+    display:block;
+    text-decoration:none;
+}
+
+.dropdown-name a:hover{
+    background-color:grey;
+}
+
+.dropdown:hover .dropdown-name {
+    display: block;
+}
+
+
+.container {
+    text-align: center;
+    width: 80%;
+    margin-top:0;
+}
+
+/*style for the main text*/
+.main {
+    margin-top: 1%;
+    font-size: 250px;
+    background: linear-gradient(360deg, rgb(255, 205, 213), rgb(113, 113, 183), rgb(119, 62, 18));
+    background-clip: text;
+    color:transparent;
+    font-weight: 1000;
+    font-family: 'Six Caps', sans-serif;
+    padding-left:20%;
+    animation: slide 2s ease-in 1 both;
+    
+}   
+
+/*creates a sliding animation*/
+@keyframes slide{
+    from{
+        opacity: 0;
+        transform: perspective(500px) translateX(-35px, -40px, -15px) rotateX(1, -1, 0, 35deg);
+    }
+    to{
+        opacity: 1;
+        transform: perspective(500px) translateY(0, 0, 0);
+    }
+}
+
+
+
+.para1{
+    color:rgb(228, 228, 228,0.5);
+    font-size:20px;
+    font-family:'Wix Madefor Display', sans-serif; 
+    text-align:center;
+}
+
+/*style for the entire about me page*/
+#about{
+    margin-top:20%;
+    background:black;
+    margin-bottom:15%;
+    overflow-x:hidden;
+}
+
+/*style for the horizontal lines*/
+.hr1{
+    margin-top:2%;
+    margin-bottom:2%;
+    width:300px;
+    animation: fadeIn .5s ease-in-out;
+}
+
+.hr2{
+    margin-top:3%;
+    width:300px;
+    animation: fadeIn .5s ease-in-out;
+}
+
+.hr3{
+    margin-top:1%;
+    width:500px;
+    animation: fadeIn .5s ease-in-out;
+}
+
+/*use keyframes to create a fading animation*/
+@keyframes fadeIn {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(100%);
+    }
+}
+  .about-text {
+    color: rgb(255, 255, 255);
+    font-size: 10px;
+    padding-left: 10%;
+    position: relative; 
+    font-family: 'Wix Madefor Display', sans-serif;
+    left:5%;
+  }
+
+  .about-text {
+    font-family: "Wix Madefor Display", sans-serif;
+    color: #FFF;
+    letter-spacing: 1px;
+  }
+  
+  #para2{
+    background-size: cover;
+    color: white;
+    background-clip: text;
+    font-size: 40px;
+    display: inline-block;
+    margin-right:50%;
+    font-family: "Ultra", sans-serif;
+    width:82%;
+}
+.char{
+    font-size: 40px;
+    height: 40px;
+    animation: slide 1s ease-out 1 both;
+    display: inline-block;
+    }
+
+@keyframes slide{
+    from{
+        opacity: 0;
+        transform: perspective(500px) translate3d(-35px, -40px, -150px) rotate3d(1, -1, 0, 35deg);
+    }
+    to{
+        opacity: 1;
+        transform: perspective(500px) translate3d(0, 0, 0);
+    }
+}
+
+
+.img-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px; 
+    padding: 5%;
+    align-items:start;
+    
+}
+
+.img {
+    position: relative;
+    max-width: 600px;
+    margin-bottom: 20px;
+    padding-left:2%;
+}
+
+.img img {
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    object-fit: contain;
+    transition: opacity 0.5s ease; /* Smooth transition for opacity */
+}
+
+.overlay-text {
+    position: absolute;
+    top: 40%;
+    left: 51%; 
+    transform: translateX(-50%);
+    color: white;
+    font-size: 150px;
+    text-align: center;
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.5s ease; 
+    font-family: 'Six Caps', sans-serif;
+    white-space: nowrap;
+    overflow: visible; 
+}
+
+.img:hover img {
+    opacity: 0.4;
+}
+
+.img:hover .overlay-text {
+    opacity: 1;
+}
+
+/*style for the projects page*/
+#projects{
+    background:black;
+    margin-top:5%;
+    margin-bottom:5%;
+}
+
+
+.img1{
+    margin-top:70px;
+}
+
+.build{
+    max-width:600px;
+    animation: slideUp 2s ease-out;    
+    
+}
+.journey{
+    max-width:500px; /*maximum width*/
+    margin-top:8%;
+    margin-left:4%;
+    animation: slideUp 2s ease-out;    
+    
+}
+
+/*creates an amnimation that goes upwards*/
+@keyframes slideUp{
+    0%{
+        transform: translateY(-20%);
+    }
+    100%{
+        transform:translateY(0%);
+    }
+}
+
+.twine,
+.rgb{
+    max-width: 400px;
+    margin-left:14%;
+    animation: slideUp 2s ease-out;    
+}
+
+@keyframes slideUp{
+    0%{
+        transform: translateY(-20%);
+    }
+    100%{
+        transform:translateY(0%);
+    }
+}
+
+
+.rgb1{
+    float:left;
+    max-width:800px;
+    margin-left:-10%;
+    margin-top:-30%;
+    animation: slideToRight 2s ease-out;
+}
+ 
+/*use keyframes to create a sliding animation*/
+@keyframes slideToRight{
+    0%{
+        transform: translateX(-20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+.rgb-text{
+    color:white;
+    float:right;
+    font-family:'Wix Maddefor Display', sans-serif;
+    font-size: 20px;
+    width:460px;
+    padding-top:22%;
+    margin-right:8%;
+    animation: slideToLeft 2s ease-out;
+}
+
+@keyframes slideToLeft{
+    0%{
+        transform: translateX(20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+
+.habit1{
+    float:left;
+    max-width:600px;
+    animation: slideToRight 2s ease-out;
+    
+    
+}
+
+@keyframes slideToRight{
+    0%{
+        transform: translateX(-20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+
+.habit-text{
+    color:white;
+    float:right;
+    font-family:'Wix Madefor Display', sans-serif;
+    width:500px;
+    padding-top:35%;
+    padding-right:10%;
+    animation: slideToLeft 2s ease-out;
+    overflow-y:hidden; /*hide horixontal scrollbar*/
+}
+
+@keyframes slideToLeft{
+    0%{
+        transform: translateX(20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+.journey1{
+    float:left;
+    max-width:500px;
+    margin-left:5%;
+    animation: slideToRight 2s ease-out;
+}
+
+.video{
+    margin-top:5%;
+    width:80%;
+    margin-left:10%;
+    border-radius:30px;
+    margin-bottom:5%;
+    
+}
+ 
+@keyframes slideToRight{
+    0%{
+        transform: translateX(-20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+.journey-text{
+    color:white;
+    float:right;
+    font-family:'Wix Maddefor Display', sans-serif;
+    font-size:26px;
+    width:460px;
+    padding-top:25%;
+    margin-right:8%;
+    animation: slideToLeft 2s ease-out;
+}
+
+@keyframes slideToLeft{
+    0%{
+        transform: translateX(20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+.twine1{
+    float:left;
+    max-width:800px;
+    margin-left:-10%;
+    margin-top:-30%;
+    animation: slideToRight 2s ease-out;
+}
+ 
+@keyframes slideToRight{
+    0%{
+        transform: translateX(-20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+
+.twine-text{
+    color:white;
+    float:right;
+    font-family:'Wix Maddefor Display', sans-serif;
+    font-size: 20px;
+    width:460px;
+    padding-top:22%;
+    margin-right:8%;
+    animation: slideToLeft 2s ease-out;
+}
+
+@keyframes slideToLeft{
+    0%{
+        transform: translateX(20%);
+    }
+    100%{
+        transform:translateX(0%);
+    }
+}
+
+
+.info{ 
+    color:rgb(0, 0, 0);
+    border: transparent;
+    border-radius: 30px;
+    background: transparent;
+    font-size: 12px;
+    font-family: 'Wix Madefor Display', sans-serif;
+    padding:12px 12px;
+    background: linear-gradient(to right, rgb(248, 203, 210), rgb(206, 168, 140), rgb(154, 154, 199) 50%, rgb(255, 255, 255) 50%);
+    background-size: 200% 100%;
+    background-position: right bottom; 
+    transition: all .5s ease-in;
+    margin-top:-20%;
+    margin-left: 30%;
+}
+
+.info a{
+   text-decoration: none;
+}
+
+
+.info:hover{
+    background-position: left bottom;
+    color:#000000;
+}
+
+
+footer{
+    background-color: #000000;
+    padding-bottom:3%;
+    
+}
+
+
+.ig{
+    width:25px;
+    height:25px;
+    margin-left:20%;
+    margin-top:5%;
+    transition: transform 0.3 ease-in-out;
+}
+
+.ig:hover{
+    transform: scale(1.2);
+}
+
+
+.x{
+    width:25px;
+    height:25px;
+    margin-top:5%;
+    margin-left:2%;
+    transition: transform 0.3 ease-in-out;
+}
+
+.x:hover{
+    transform: scale(1.2);
+}
+
+.linkedin{
+    width:25px;
+    height:25px;
+    margin-top:5%;
+    margin-left:2%;
+    transition: transform 0.3 ease-in-out;
+
+}
+
+.linkedin:hover{
+    transform: scale(1.2);
+}
+
+
+#contact{
+    background-color:#000000;
+}
+
+.contact-mainText{
+    font-size: 65px;
+    float:left;
+    color:white;
+    font-family: 'Ultra', sans-serif;
+    width:400px;
+    margin-top:10%;
+    margin-left:10%;
+    background-image: linear-gradient(50deg, rgb(50, 74, 198), rgb(167, 73, 167), rgb(228, 173, 182));
+    background-clip:text;
+    color:transparent;
+    animation: shine 1s linear;
+}
+
+/*creates a shining animation*/
+@keyframes shine {
+    0%{
+      background-position: 0;
+    }
+    60% {
+      background-position: 180px;
+    }
+    100% {
+      background-position: 300px;
+    }
+}
+
+form{
+    float:right;
+    margin-right:18%;
+    margin-top:8%;
+    font-family: 'Wix Madefor Display',sans-serif;
+    margin-bottom:5%;
+}
+
+/*text style for the text field*/
+input[type="text"]{
+    width:400px;
+    height:40px;
+    box-shadow: 4px 4px rgb(228, 173, 182);
+    border:0px;
+    border-radius:2px;
+}
+
+input[type="submit"]{
+    width:95px;
+    height:40px;
+    font-family: 'Wix Madefor Display',sans-serif;
+    border-radius:10px;
+}
+
+input[type="submit"]:hover{
+    background-color:rgb(228, 173, 182);
+    scale: 1.1;
+    border:0px;
+}
+
+  
+input[type="submit"]:active {
+    scale: 1;
+  }
+
+::placeholder{
+    color:gray;
+    font-family: 'Wix Madefor Display',sans-serif;
+    padding-left:2%;
+    
+}
+
+.nameForm{
+    color:white;
+    font-family: 'Wix Madefor Display',sans-serif;
+}
+.email{
+    color:white;
+    font-family: 'Wix Madefor Display',sans-serif;
+}
+.phone{
+    color:white;
+    font-family: 'Wix Madefor Display',sans-serif;
+}
+.message{
+    color:white;
+    font-family: 'Wix Madefor Display',sans-serif;
+} 
+
+.img2{
+    max-width: 100%;
+    margin-top:4%;
+    border-radius:30px;
+    animation: slideUp 2s ease-out;
+    
+}
+
+@keyframes slideUp{
+    0%{
+        transform: translateY(20%);
+    }
+    100%{
+        transform:translateY(0%);
+    }
+}
+
+
